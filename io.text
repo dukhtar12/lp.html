@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Friendship Day 🎈</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      font-family: 'Segoe UI', cursive;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+      animation: glow 2s ease-in-out infinite alternate;
+      z-index: 10;
+      position: relative;
+    }
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+      }
+      to {
+        text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff1493, 0 0 40px #ff1493;
+      }
+    }
+    .balloon {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), transparent 40%), #ff69b4;
+      border-radius: 60% 60% 60% 60%;
+      box-shadow: inset -4px -4px 10px rgba(255,255,255,0.4), 0 8px 15px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border: 8px solid transparent;
+      border-top-color: inherit;
+      transform: translateX(-50%);
+    }
+    .balloon::before {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 60px;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, #666, #222);
+      border-radius: 2px;
+    }
+    @keyframes fly {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+    }
+    .quote {
+      text-align: center;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-top: 20px;
+      text-shadow: 1px 1px 3px #000;
+      padding: 0 20px;
+      z-index: 10;
+      position: relative;
+    }
+    .btn {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      color: white;
+      background: #ff1493;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+      transition: transform 0.3s ease;
+      z-index: 10;
+      position: relative;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+    /* Popup styling */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 90%;
+      max-width: 480px;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      border-radius: 20px;
+      z-index: 1000;
+      text-align: center;
+    }
+    .popup.active {
+      display: block;
+      animation: zoomIn 0.4s ease forwards;
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    .popup img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    .popup .quote-text {
+      font-size: 1.25rem;
+      color: #ff1493;
+      font-weight: 600;
+    }
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff1493;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Friendship Day 🎉</h1>
+  <p class="quote">"Friendship is the golden thread that ties the heart of all the world."</p>
+
+  <button class="btn" onclick="openPopup()">Click for a Friendship Surprise 💖</button>
+
+  <div class="popup" id="popup">
+    <div class="close" onclick="closePopup()">×</div>
+    <img src="https://signature.freefire-name.com/img.php?f=7&t=Nasreen" alt="Friendship Day Custom Signature" />
+    <div class="quote-text">"True friends are never apart, maybe in distance but never in heart."</div>
+    <audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/20/audio_1a1c12b5b1.mp3?filename=happy-upbeat-joyful-11208.mp3" loop></audio>
+  </div>
+
+  <script>
+    // Balloons
+    const colors = ['#ff69b4', '#ff6347', '#ffd700', '#00ced1', '#9370db', '#7FFF00', '#40E0D0', '#FF1493'];
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      const startX = Math.random() * window.innerWidth;
+      const startY = window.innerHeight + 100;
+      balloon.style.left = `${startX}px`;
+      balloon.style.top = `${startY}px`;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.backgroundColor = color;
+      balloon.style.setProperty('border-top-color', color);
+      const scale = 0.8 + Math.random() * 0.6;
+      balloon.style.transform = `scale(${scale})`;
+      const xMove = (Math.random() * 400 - 200) + "px";
+      const yMove = (Math.random() * -1000 - 600) + "px";
+      balloon.style.setProperty('--x', xMove);
+      balloon.style.setProperty('--y', yMove);
+      const duration = (Math.random() * 6 + 6).toFixed(2);
+      balloon.style.animation = `fly ${duration}s ease-in forwards`;
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), duration * 1000);
+    }
+    setInterval(createBalloon, 400);
+
+    // Popup open/close & music control
+    const popup = document.getElementById('popup');
+    const bgMusic = document.getElementById('bgMusic');
+
+    function openPopup() {
+      popup.classList.add('active');
+      bgMusic.play().catch(e => {
+        // Autoplay might be blocked by browser policy
+      });
+    }
+
+    function closePopup() {
+      popup.classList.remove('active');
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    }
+  </script>
+
+</body>
+</html>
